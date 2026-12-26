@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>شمس شقتك</title>
-<meta name="claude:search" content="حاسبة شمس للشقق في مصر: تحدد اتجاه الشباك والدور والعمارة اللي قدامك، فتعرف شقتك بحري ولا قبلي وساعات الشمس في كل شهر وتقييم من 10 وكارت للمشاركة. Apartment sunlight calculator in Egyptian Arabic with an illustrated window view, a draggable compass, monthly sun-hours bars and a shareable card.">
+<meta name="claude:search" content="حاسبة شمس للشقق في مصر: تحدد اتجاه الشباك والدور والعمارة اللي قدامك، فتعرف شقتك بحري ولا قبلي وساعات الشمس في كل شهر وتقييم من 10 وكارت للمشاركة ومقارنة شقق وخريطة شمس الأوضة. Apartment sunlight calculator in Egyptian Arabic with an illustrated window view, a draggable compass, monthly sun-hours bars and a shareable card.">
+<meta name="description" content="اعرف شباكك بحري ولا قبلي، والشمس بتوصله كام ساعة في كل شهر. مجاني ومن غير تسجيل.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="شقتك بتشوف الشمس؟"><meta property="og:description" content="اعرف شباكك بحري ولا قبلي، والشمس بتوصله كام ساعة في كل شهر.">
+<meta property="og:url" content="https://asamiiii.github.io/shams-sha2etak/"><meta property="og:image" content="https://asamiiii.github.io/shams-sha2etak/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffcf33"><meta name="apple-mobile-web-app-title" content="شمس شقتك"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--wall:light-dark(#f2b632,#0b3b3c);--lit:light-dark(#ffcf33,#125254);--bg:light-dark(#fff,#072728);--ink:light-dark(#10292b,#fff6da);--soft:light-dark(#49605f,#a9c6c2);--teal:light-dark(#0c6a69,#17908b);--sun:light-dark(#ffcf33,#ffcf33);--red:light-dark(#d63a22,#ff7a5c);--line:light-dark(#d5e2df,#1f4a4a)}
@@ -22,6 +27,9 @@ input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:var(
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--sun);border:4px solid var(--ink)}
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--sun);border:4px solid var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+.btn{border:0;border-radius:8px;background:var(--teal);color:#fff;font-weight:600;padding:10px 18px}.ln{border:2px solid var(--teal);border-radius:8px;background:none;padding:8px 16px}
+input[type=text]{width:100%;height:48px;border:2px solid var(--teal);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px}
 </style>
 </head>
 <body>
@@ -39,6 +47,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 #play{width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--wall);display:grid;place-items:center}
 </style>
 <header id="hero" class="band"><div class="in">
+<p id="got" hidden style="background:var(--ink);color:var(--lit);padding:10px 14px;border-radius:8px;margin-bottom:14px">دي شقة حد بعتهالك. غيّر فيها براحتك، أو احفظها عندك تحت في "شققك".</p>
 <h1>شقتك بتشوف الشمس؟</h1>
 <p>ده المنظر من شباكك. حرّك الوقت وشوف الشمس بتدخل إمتى.</p>
 <div class="win"><div class="sh"></div><svg id="sky" role="img" aria-label="السما من الشباك ومسار الشمس والعمارة اللي قدامك"></svg><div class="sh"></div></div>
@@ -61,12 +70,15 @@ label{display:block}.f{margin-bottom:12px}.f label{display:flex;justify-content:
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.seg button{flex:1 1 auto;border:2px solid var(--teal);background:none;border-radius:8px;padding:6px 14px}.seg button[aria-pressed=true]{background:var(--teal);color:#fff;font-weight:600}
 </style>
 <section id="set" class="band"><div class="in">
-<h2>قولنا على شباكك</h2>
+<h2>قولنا على شقتك</h2>
+<div style="grid-column:1/-1"><p>الشبابيك</p><div class="seg" id="wins"></div>
+<div style="display:flex;gap:10px;align-items:end;max-width:520px"><div style="flex:1"><label for="rm">الشباك ده في</label><select id="rm"></select></div><button id="wdel" class="ln" style="height:48px">امسح الشباك</button></div></div>
 <div>
 <p>الأرقام اللي ظاهرة مثال، غيّرها لشقتك. </p>
 <button id="auto" aria-pressed="false">شغّل البوصلة</button><p id="cm" aria-live="polite"></p>
 <svg id="dial" viewBox="-160 -160 320 320" aria-hidden="true"></svg>
 <div class="deg" dir="ltr"><button id="m" aria-label="قلل 5 درجات">−</button><input id="deg" type="number" inputmode="numeric" min="0" max="359" aria-label="رقم البوصلة بالدرجات"><button id="p" aria-label="زوّد 5 درجات">+</button></div>
+<p id="qib" style="text-align:center;margin-top:12px"></p>
 <p class="note">امسك الموبايل نايم على كفك، وحافته اللي فوق باصة لبره الشباك، بعيد عن الحديد. لو البوصلة مش متاحة، لف السهم بإيدك أو اكتب الرقم.</p>
 </div>
 <div>
@@ -75,10 +87,15 @@ label{display:block}.f{margin-bottom:12px}.f label{display:flex;justify-content:
 <p>قدام الشباك إيه؟</p>
 <div class="seg"><button id="b0">مفتوح</button><button id="b1">فيه عمارة</button></div>
 <div id="opp">
+<button id="meas" class="btn" style="width:100%">قيسها بكاميرا الموبايل</button>
+<div id="mz" style="border-inline-start:0;background:var(--line);border-radius:8px;padding:12px 14px;margin-top:10px"><p id="mzt" style="font-weight:600"></p><button id="mzx" class="ln" style="margin-top:8px">امسح القياس وارجع للتقدير</button></div>
+<div id="est"><p class="note" style="margin-bottom:8px">أو قدّرها بنفسك:</p>
 <div class="f"><label for="bh">أدوار العمارة اللي قدامك <output id="bho"></output></label><input id="bh" type="range" min="1" max="25"></div>
 <div class="f"><label for="bd">المسافة بينكم <output id="bdo"></output></label><input id="bd" type="range" min="3" max="60"></div>
 <div class="f"><label for="bw">عرضها <output id="bwo"></output></label><input id="bw" type="range" min="8" max="80"></div>
-</div>
+</div></div>
+<div class="f" style="margin-top:10px"><label for="ov">بروز فوق الشباك (بلكونة أو تندة) <output id="ovo"></output></label><input id="ov" type="range" min="0" max="2.5" step="0.1"></div>
+<p id="rec" style="font-weight:600"></p>
 <p class="note">أرض فاضية قدامك؟ اختار "فيه عمارة" وشوف هتخسر قد إيه لو اتبنت.</p>
 </div></div></section>
 
@@ -100,16 +117,42 @@ label{display:block}.f{margin-bottom:12px}.f label{display:flex;justify-content:
 </div></section>
 
 <style>
+#room .in{display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:20px 56px;align-items:center}@media(max-width:700px){#room .in{grid-template-columns:1fr}}
+#plan{display:block;width:100%}#plan .it{cursor:grab;touch-action:none}#room li{margin-bottom:8px}
+</style>
+<section id="room" class="band"><div class="in">
+<svg id="plan" viewBox="-150 -44 300 372" role="group" aria-label="مسقط الأوضة وأماكن الشمس على الأرض"></svg>
+<div><h2>الشمس بتوصل لحد فين؟</h2><p style="margin-top:10px">كل ما الأرض تصفرّ، يبقى المكان ده بياخد شمس أكتر. اسحب السرير والمكتب وجرّب.</p>
+<p id="deep" style="font-weight:600;font-size:18px;margin:14px 0 8px"></p><p id="bed"></p><p id="desk"></p>
+<p class="note">أوضة مثال 4×5 متر، وشباك عرضه 1.6 متر. الجزء المخطط هو مكان الشمس في الساعة اللي مختارها فوق.</p></div>
+</div></section>
+
+<style>
 #sc .g{display:grid;grid-template-columns:auto 1fr;gap:20px clamp(24px,6vw,80px);align-items:center;margin-top:18px}
 #num{font-size:clamp(110px,28vw,210px);line-height:.85}#num small{font-size:.24em;color:var(--soft)}
 @media(max-width:560px){#sc .g{grid-template-columns:1fr}}
 .r{margin-bottom:16px}.r div{display:flex;justify-content:space-between;gap:10px}.r u{display:block;height:14px;border-radius:9px;background:var(--line);overflow:hidden;margin:4px 0}.r u i{display:block;height:100%;background:var(--red);transition:width .3s}
 </style>
 <section id="sc" class="band"><div class="in">
-<h2>تقييم الشباك</h2>
+<h2 id="sch"></h2>
 <p style="margin-top:8px">إيه الأهم ليك؟</p><div class="seg" id="pri" style="max-width:640px"></div>
 <div class="g"><p id="num" class="big"></p><div id="rows"></div></div>
-<p class="note">التقييم تقديري ومن وضعنا، مش معيار هندسي. بيقيس الشمس والهوا بس، من شباك واحد.</p>
+<div id="wl"></div>
+<p class="note">التقييم تقديري ومن وضعنا، مش معيار هندسي. بيقيس الشمس والهوا بس. لو عندك شبابيك في اتجاهات مختلفة، بنزوّد الهوا عشان التيار.</p>
+</div></section>
+
+<style>
+#ap{background:light-dark(#e4f0ed,#0b3b3c)}#apf{display:flex;gap:10px;max-width:560px;margin:14px 0 20px}#apf input{flex:1}
+.a{background:var(--bg);border-radius:10px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center}
+.a .big{font-size:58px;line-height:1;grid-row:span 2}.a h3{margin:0;font-size:19px;overflow-wrap:anywhere}.a.top .big{color:var(--red)}
+.a .x{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#apl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+#wl{display:grid;gap:8px;margin-top:8px}#wl button{display:flex;justify-content:space-between;gap:12px;text-align:start;border:2px solid var(--line);background:none;border-radius:8px;padding:8px 14px}#wl [aria-pressed=true]{border-color:var(--teal)}
+</style>
+<section id="ap" class="band"><div class="in">
+<h2>شققك</h2><p style="margin-top:8px">احفظ كل شقة بتعاينها وقارن بينهم. الحفظ على موبايلك بس.</p>
+<form id="apf"><input id="apn" type="text" maxlength="40" placeholder="مثلاً: شقة التجمع" aria-label="اسم الشقة"><button class="btn">احفظ الشقة</button></form>
+<div id="apl"></div><p id="apm" aria-live="polite" style="margin-top:12px"></p>
 </div></section>
 
 <style>
@@ -121,10 +164,20 @@ label{display:block}.f{margin-bottom:12px}.f label{display:flex;justify-content:
 </style>
 <section id="shr" class="band"><div class="in">
 <img id="card" alt="كارت نتيجة الشقة">
-<div><h2>ابعتها للي بيدوّر معاك</h2><p style="margin-top:10px">اضغط ضغطة طويلة على الكارت عشان تحفظه، أو انسخ النتيجة وابعتها على واتساب. الكارت مافيهوش عنوان.</p>
-<div class="act"><button id="save" hidden>احفظ الصورة</button><button id="copy">انسخ النتيجة</button></div><p id="msg" class="note" aria-live="polite" style="color:inherit"></p></div>
+<div><h2>ابعتها للي بيدوّر معاك</h2><p style="margin-top:10px">اضغط ضغطة طويلة على الكارت عشان تحفظه، أو ابعت لينك يفتح على نفس حساباتك. مافيهمش عنوان، بس فيهم المدينة والدور.</p>
+<div class="act"><button id="save" hidden>احفظ الصورة</button><button id="link">انسخ لينك الشقة</button><button id="copy">انسخ النتيجة</button></div><p id="msg" class="note" aria-live="polite" style="color:inherit"></p></div>
 </div></section>
-<footer class="band" style="padding-top:26px;padding-bottom:26px"><div class="in note">بنحسب الشمس المباشرة على الشباك يوم 21 من كل شهر، والسما صافية، والدور 3 متر. البلكونات والتندات والعمارات اللي على الجنب مش محسوبة، والعمارة اللي قدامك بنعتبرها في النص. من مايو لأكتوبر الساعة بالتوقيت الصيفي.</div></footer>
+<footer class="band" style="padding-top:26px;padding-bottom:26px"><div class="in note">بنحسب الشمس المباشرة على الشباك يوم 21 من كل شهر، والسما صافية، والدور 3 متر. الشباك محسوب مشمس لو نصه على الأقل عليه شمس. العمارات اللي على الجنب مش محسوبة، والعمارة اللي قدامك من غير قياس بنعتبرها في النص. من مايو لأكتوبر الساعة بالتوقيت الصيفي.<span id="gcn" hidden> بنعدّ الزيارات وخطوات الاستخدام من غير كوكيز ومن غير بيانات شقتك.</span>
+<p id="ins" hidden style="margin-top:14px"><button id="insb" class="btn">ثبّتها على موبايلك</button> <span id="inst"></span></p></div></footer>
+<style>
+#cam{position:fixed;inset:0;z-index:20;background:#10292b;color:#fff;overflow:hidden}#cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cam svg{position:absolute;inset:0;width:100%;height:100%}#cam .t,#cam .b{position:absolute;inset-inline:0;padding:18px max(5vw,16px);background:#10292bd9;text-align:center}#cam .t{top:0;padding-top:calc(18px + env(safe-area-inset-top,0px))}#cam .b{bottom:0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+#cam h2{font-size:28px}#cam button{min-height:52px;font-size:18px}#cv{font-size:34px;color:#ffcf33}
+#cam .b div{display:flex;gap:10px;justify-content:center;margin-top:8px}
+</style>
+<div id="cam" role="dialog" aria-modal="true" aria-label="قياس العمارة" hidden><video id="vid" playsinline muted></video>
+<svg viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g stroke="#10292b" stroke-width="3.4"><path class="ch" d="M-300 0H300"/><path class="cv" d="M0 -300V300"/></g><g stroke="#ffcf33" stroke-width="1.4"><path class="ch" d="M-300 0H300"/><path class="cv" d="M0 -300V300"/></g><circle r="9" fill="none" stroke="#ffcf33" stroke-width="1.6"/></svg>
+<div class="t"><h2 id="ch"></h2><p id="cp"></p></div><div class="b"><p id="cv" class="big" dir="ltr"></p><div><button id="cok" class="btn" style="background:#ffcf33;color:#10292b;flex:1;max-width:260px">سجّل</button><button id="cx" class="ln" style="border-color:#fff">إلغاء</button></div></div></div>
 <div id="bar"><div>الواجهة<b id="s1"></b></div><div id="s0">الشمس<b id="s2"></b></div><div>التقييم<b id="s3" dir="ltr"></b></div></div>
 
 <script>
@@ -135,9 +188,26 @@ const M=['يناير','فبراير','مارس','أبريل','مايو','يون�
 const D=['بحري','بحري شرقي','شرقي','قبلي شرقي','قبلي','قبلي غربي','غربي','بحري غربي'];
 const P=[['متوازن',[2.5,3.5,4]],['شمس الشتا',[6,2,2]],['برودة الصيف',[1,6,3]],['الهوا',[1.5,2.5,6]]];
 const now=new Date(),dn=a=>D[round(((a%360)+360)%360/45)%8],pct=(v)=>max(0,min(1,v));
-let S={f:180,c:0,fl:3,b:1,bh:6,bd:12,bw:20,m:now.getMonth(),p:0,t:now.getHours()+now.getMinutes()/60};
-const ok=o=>{if(o&&typeof o=='object')for(const k in S)if(Number.isFinite(o[k]))S[k]=o[k];S.c=C[S.c]?S.c:0;S.p=P[S.p]?S.p:0;S.m=M[S.m]?S.m:0};
-try{const o=JSON.parse(localStorage.getItem('shams')||'null');if(o){delete o.t;delete o.m}ok(o)}catch{}
+let S={f:180,b:1,bh:6,bd:12,bw:20,mz:0,el:0,a1:-40,a2:40,ov:0,rm:0,c:0,fl:3,w:0,m:now.getMonth(),p:0,t:now.getHours()+now.getMinutes()/60};
+const WK=['f','b','bh','bd','bw','mz','el','a1','a2','ov','rm'],RM=['الريسبشن','أوضة النوم','أوضة الأطفال','المطبخ','المكتب','أوضة تانية'];
+const LIM={f:[0,359],b:[0,1],bh:[1,25],bd:[3,60],bw:[8,80],mz:[0,1],el:[-60,85],a1:[-80,80],a2:[-80,80],ov:[0,2.5],rm:[0,5],c:[0,C.length-1],fl:[0,25],w:[0,7],m:[0,11],p:[0,3],t:[5,20]};
+const INT=['f','b','bh','bd','bw','mz','rm','c','fl','w','m','p'],lim=(k,v)=>{v=max(LIM[k][0],min(LIM[k][1],v));return INT.includes(k)?round(v):v};
+const getW=()=>Object.fromEntries(WK.map(k=>[k,S[k]])),W0={...getW(),f:0,b:0};let W=[getW()],F={bed:[.1,2.8],desk:[-1.9,.4]};
+const cleanW=o=>{const w={...W0};for(const k of WK)if(Number.isFinite(o?.[k]))w[k]=lim(k,o[k]);return w};
+const ok=o=>{if(!o||typeof o!='object')return;for(const k in S)if(Number.isFinite(o[k]))S[k]=lim(k,o[k]);if(Array.isArray(o.W)&&o.W.length)W=o.W.slice(0,8).map(cleanW);else W=[getW()];S.w=min(S.w,W.length-1);Object.assign(S,W[S.w])};
+const full=()=>{W[S.w]=getW();return{...S,W}};
+const LINK='https://asamiiii.github.io/shams-sha2etak/';
+// اللينك: أرقام بس، والجزء بعد # مابيتبعتش لأي سيرفر
+const enc=()=>{full();return'v1_'+[S.c,S.fl,...W.flatMap(w=>WK.map(k=>round(w[k]*10)))].join('_')};
+const decd=h=>{const a=h.replace(/^#/,'').split('_');if(a.shift()!='v1')return;const n=a.map(Number);if(n.some(x=>!Number.isFinite(x))||n.length<2+WK.length||(n.length-2)%WK.length)return;const w=[];for(let i=2;i<n.length;i+=WK.length)w.push(Object.fromEntries(WK.map((k,j)=>[k,n[i+j]/10])));return{c:n[0],fl:n[1],w:0,W:w}};
+let got=0;try{const o=JSON.parse(localStorage.getItem('shams')||'null');if(o){delete o.t;delete o.m;ok(o);for(const k in F)if(Array.isArray(o.F?.[k])&&o.F[k].every(Number.isFinite))F[k]=o.F[k].slice(0,2)}}catch{}
+{const o=decd(location.hash);if(o){ok(o);got=1;$('got').hidden=false;try{history.replaceState(null,'',location.pathname)}catch{}}}
+const withW=(w,fn)=>{const k=getW();Object.assign(S,w);try{return fn()}finally{Object.assign(S,k)}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+// عدّاد من غير كوكيز: حط هنا كود GoatCounter عشان يشتغل
+const GC='';const sent={},hit=n=>{if(!GC||sent[n])return;sent[n]=1;window.goatcounter?.count?.({path:n,title:n,event:true})};
+if(GC&&location.hostname=='asamiiii.github.io'){const x=document.createElement('script');x.async=true;x.src='https://gc.zgo.at/count.js';x.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;document.head.append(x);$('gcn').hidden=false}
 
 // الشمس: h = ساعة شمسية
 const day=m=>round((Date.UTC(2026,m,21)-Date.UTC(2026,0,0))/864e5);
@@ -145,8 +215,10 @@ const dec=m=>23.44*R*sin(2*Math.PI*(284+day(m))/365);
 const off=m=>{const B=2*Math.PI*(day(m)-81)/364,e=9.87*sin(2*B)-7.53*cos(B)-1.5*sin(B);return(30-C[S.c][2])/15-e/60+(m>3&&m<10?1:0)};
 const pos=(m,h)=>{const d=dec(m),L=C[S.c][1]*R,H=(h-12)*15*R,al=asin(sin(L)*sin(d)+cos(L)*cos(d)*cos(H))/R,az=atan2(-cos(d)*sin(H),cos(L)*sin(d)-sin(L)*cos(d)*cos(H))/R;return{al,r:((az-S.f)%360+540)%360-180}};
 const hw=()=>S.fl*3+1.5;
-const blk=q=>S.b&&abs(q.r)<89.9&&abs(S.bd*tan(q.r*R))<S.bw/2&&q.al<atan((S.bh*3+3-hw())*cos(q.r*R)/S.bd)/R;
-const stat=q=>q.al<=0?0:abs(q.r)>=90?1:blk(q)?2:3;
+const geo=()=>S.mz?{d:12,x1:12*tan(S.a1*R),x2:12*tan(S.a2*R),T:hw()+12*tan(S.el*R)}:{d:S.bd,x1:-S.bw/2,x2:S.bw/2,T:S.bh*3+3};
+const blk=q=>{if(!S.b||abs(q.r)>89.9)return false;const g=geo(),x=g.d*tan(q.r*R);return x>g.x1&&x<g.x2&&q.al<atan((g.T-hw())*cos(q.r*R)/g.d)/R};
+const ovA=r=>atan(cos(r*R)/S.ov)/R;
+const stat=q=>q.al<=0?0:abs(q.r)>=90?1:blk(q)?2:S.ov&&q.al>ovA(q.r)?4:3;
 const month=m=>{let s=0,o=0,heat=0,iv=[],on=0;const u=off(m);for(let i=0;i<480;i++){const h=(i+.5)/20,q=pos(m,h),k=stat(q);if(k>1)o+=.05;if(k==3){s+=.05;heat+=.05*cos(q.al*R)*cos(q.r*R)*(h<12?.5:1);if(!on)iv.push([h-.025+u,0]);iv[iv.length-1][1]=h+.025+u}on=k==3}return{s,o,heat,iv}};
 const dur=h=>{const t=round(h*12)*5,a=t/60|0,b=t%60;return t?[a&&a+' س',b&&b+' د'].filter(Boolean).join(' و'):'مفيش'};
 const ck=h=>{const t=round(h*60),a=(t/60|0)%24,b=t%60;return(a%12||12)+':'+String(b).padStart(2,'0')+(a<12?' ص':' م')};
@@ -155,61 +227,101 @@ const K=[[-8,[18,38,66],[60,60,100]],[0,[86,120,168],[255,150,98]],[10,[104,184,
 const skyc=a=>{a=max(-8,min(90,a));let i=0;while(i<3&&a>K[i+1][0])i++;const t=(a-K[i][0])/(K[i+1][0]-K[i][0]);return[1,2].map(j=>mix(K[i][j],K[i+1][j],t))};
 
 const drawSky=()=>{
- const el=$('sky'),w=el.clientWidth||300,h=el.clientHeight||300,X=r=>(r+90)/180*w,Y=a=>h*.86-a/90*h*.79,u=off(S.m),q=pos(S.m,S.t-u),k=stat(q),[c1,c2]=skyc(q.al),pt=(x,z)=>{const r=atan(x/S.bd);return X(r/R).toFixed(1)+','+Y(atan((z-hw())*cos(r)/S.bd)/R).toFixed(1)};
+ const el=$('sky'),w=el.clientWidth||300,h=el.clientHeight||300,X=r=>(r+90)/180*w,Y=a=>h*.86-a/90*h*.79,u=off(S.m),q=pos(S.m,S.t-u),k=stat(q),G=geo(),[c1,c2]=skyc(q.al),pt=(x,z)=>{const r=atan(x/G.d);return X(r/R).toFixed(1)+','+Y(atan((z-hw())*cos(r)/G.d)/R).toFixed(1)};
  let a='',g='',dots='';
- for(let i=0;i<240;i++){const p=pos(S.m,i/10),n=pos(S.m,(i+1)/10);if(p.al>0&&n.al>0&&abs(p.r)<90&&abs(n.r)<90){const l=`M${X(p.r).toFixed(1)} ${Y(p.al).toFixed(1)}L${X(n.r).toFixed(1)} ${Y(n.al).toFixed(1)}`;blk(p)?g+=l:a+=l}}
+ for(let i=0;i<240;i++){const p=pos(S.m,i/10),n=pos(S.m,(i+1)/10);if(p.al>0&&n.al>0&&abs(p.r)<90&&abs(n.r)<90){const l=`M${X(p.r).toFixed(1)} ${Y(p.al).toFixed(1)}L${X(n.r).toFixed(1)} ${Y(n.al).toFixed(1)}`;stat(p)==3?a+=l:g+=l}}
  for(let c=6;c<20;c+=2){const p=pos(S.m,c-u);if(p.al>4&&abs(p.r)<84)dots+=`<circle cx="${X(p.r)}" cy="${Y(p.al)}" r="3.5" fill="#fff"/><text x="${X(p.r)}" y="${Y(p.al)-11}" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#10404a" stroke-width="3" paint-order="stroke">${c%12||12}</text>`}
  const hz=Y(0),sk=[0,2,5,2,5,3.2,11,3.2,11,1.6,17,1.6,17,2.8,24,2.8,24,1.2,31,1.2,31,3,38,3,38,1.8,46,1.8,46,3.4,52,3.4,52,1.4,60,1.4,60,2.6,68,2.6,68,1.7,76,1.7,76,3.2,84,3.2,84,2,92,2,92,2.7,100,2.7];
  let sl=`M0 ${h}`;for(let i=0;i<sk.length;i+=2)sl+=`L${sk[i]/100*w} ${Y(sk[i+1])}`;sl+=`L${w} ${h}Z`;
  const mx=w*.9,mr=`<path d="M${mx-4} ${hz}V${Y(7)}h-3v-3h3V${Y(11)}l4 -10 4 10V${Y(7)-3}h3v3h-3V${hz}Z"/><path d="M${mx-34} ${hz}V${Y(3.6)}q0 -13 13 -15 13 2 13 15V${hz}Z"/>`;
  let b='';
- if(S.b){const T=S.bh*3+3,W=S.bw/2,ln=(z,z2)=>{let s=[];for(let i=0;i<=24;i++)s.push(pt(-W+S.bw*i/24,z));for(let i=24;i>=0;i--)s.push(pt(-W+S.bw*i/24,z2));return s.join(' ')},bx=(x,z,x2,z2)=>`${pt(x,z)} ${pt(x2,z)} ${pt(x2,z2)} ${pt(x,z2)}`,low=max(0,hw()-S.bd*1.2-3);
-  b=`<polygon points="${bx(-W*.55,T,-W*.55+3,T+1.8)}" fill="#8fb4bd"/><polygon points="${bx(W*.45,T,W*.45+.25,T+1.4)}" fill="#5d4a45"/><polygon points="${bx(W*.45-1,T+1.1,W*.45+1.1,T+2.2)}" fill="#efe9dc"/><polygon points="${ln(T,low)}" fill="#c4775a"/><polygon points="${ln(T,T-.6)}" fill="#e6a27f"/>`;
-  const n=max(2,S.bw/4|0),st=S.bw/n;
-  for(let z=0;z<=S.bh;z++)if(z*3+3>low){b+=`<polygon points="${ln(z*3+.15,z*3-.1)}" fill="#a45f47"/>`;for(let i=0;i<n;i++){const x=-W+st*(i+.5),v=(i*7+z*5)%6;b+=`<polygon points="${bx(x-.85,z*3+2.4,x+.85,z*3+.9)}" fill="${q.al<6&&v<3?'#ffd873':v==1?'#0f6f6d':'#4b2f33'}"/>`;if(v==4)b+=`<polygon points="${bx(x-1.3,z*3+.95,x+1.3,z*3+.2)}" fill="#f0d9b8"/>`;if(v==2)b+=`<polygon points="${bx(x+.95,z*3+1.5,x+1.6,z*3+.9)}" fill="#e8e6df"/>`}}}
+ if(S.b){const T=G.T,bw=G.x2-G.x1,mid=(G.x1+G.x2)/2,W=bw/2,ln=(z,z2)=>{let s=[];for(let i=0;i<=24;i++)s.push(pt(G.x1+bw*i/24,z));for(let i=24;i>=0;i--)s.push(pt(G.x1+bw*i/24,z2));return s.join(' ')},bx=(x,z,x2,z2)=>`${pt(x,z)} ${pt(x2,z)} ${pt(x2,z2)} ${pt(x,z2)}`,low=max(0,hw()-G.d*1.2-3);
+  b=`<polygon points="${bx(mid-W*.55,T,mid-W*.55+min(3,W),T+1.8)}" fill="#8fb4bd"/><polygon points="${bx(mid+W*.45,T,mid+W*.45+.25,T+1.4)}" fill="#5d4a45"/><polygon points="${bx(mid+W*.45-1,T+1.1,mid+W*.45+1.1,T+2.2)}" fill="#efe9dc"/><polygon points="${ln(T,low)}" fill="#c4775a"/><polygon points="${ln(T,T-.6)}" fill="#e6a27f"/>`;
+  const n=max(1,min(26,bw/4|0)),st=bw/n,fs=T/3|0,z0=T-fs*3;
+  for(let i=0;i<fs;i++){const z=i+z0/3;if(z*3>=low-3){b+=`<polygon points="${ln(z*3+.1,z*3-.1)}" fill="#a45f47"/>`;for(let j=0;j<n;j++){const x=G.x1+st*(j+.5),v=(j*7+i*5)%6;b+=`<polygon points="${bx(x-.85,z*3+2.4,x+.85,z*3+.9)}" fill="${q.al<6&&v<3?'#ffd873':v==1?'#0f6f6d':'#4b2f33'}"/>`;if(v==4)b+=`<polygon points="${bx(x-1.3,z*3+.95,x+1.3,z*3+.2)}" fill="#f0d9b8"/>`;if(v==2)b+=`<polygon points="${bx(x+.95,z*3+1.5,x+1.6,z*3+.9)}" fill="#e8e6df"/>`}}}}
+ let aw="";if(S.ov){const N=18;for(let i=0;i<N;i++){const r1=-90+180*i/N,r2=r1+180/N;aw+=`<path d="M${X(r1)} 0L${X(r1)} ${Y(ovA(r1))}Q${X((r1+r2)/2)} ${Y(ovA((r1+r2)/2))+h*.03} ${X(r2)} ${Y(ovA(r2))}V0Z" fill="${i%2?"#f7f4e8":"#d63a22"}"/>`}}
  const sx=X(q.r),sy=Y(q.al),sun=k==0||k==1?'':`<circle cx="${sx}" cy="${sy}" r="${h*.34}" fill="url(#gl)"/><circle cx="${sx}" cy="${sy}" r="${h*.062}" fill="#ffdf4d"/><circle cx="${sx-2}" cy="${sy-2}" r="${h*.047}" fill="#fff3b0"/>`;
  el.setAttribute('viewBox',`0 0 ${w} ${h}`);
- el.innerHTML=`<defs><linearGradient id="sg" x2="0" y2="1"><stop stop-color="${c1}"/><stop offset=".88" stop-color="${c2}"/></linearGradient><radialGradient id="gl"><stop stop-color="#fff3a8" stop-opacity=".95"/><stop offset=".3" stop-color="#ffe680" stop-opacity=".45"/><stop offset="1" stop-color="#ffe680" stop-opacity="0"/></radialGradient></defs><rect width="${w}" height="${h}" fill="url(#sg)"/><g fill="#fff" opacity="${q.al>5?.55:.15}"><path d="M${w*.1} ${h*.24}h${w*.2}q0 -13 -15 -13 -5 -14 -21 -10 -11 -9 -22 4 -20 0 -20 19Z"/><path d="M${w*.68} ${h*.13}h${w*.2}q-3 -11 -17 -10 -7 -11 -20 -6 -14 -4 -18 8 -14 0 -15 8Z"/></g>${sun}<path d="${a}" stroke="#fff" stroke-width="2.5" fill="none"/><g fill="#5f93a0" opacity=".85"><path d="${sl}"/>${mr}</g><rect y="${Y(-3)}" width="${w}" height="${h}" fill="#3f6f78"/>${b}<path d="${g}" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>${k==2?`<circle cx="${sx}" cy="${sy}" r="${h*.055}" fill="none" stroke="#ffdf4d" stroke-width="3" stroke-dasharray="5 5"/>`:''}${dots}`;
+ el.innerHTML=`<defs><linearGradient id="sg" x2="0" y2="1"><stop stop-color="${c1}"/><stop offset=".88" stop-color="${c2}"/></linearGradient><radialGradient id="gl"><stop stop-color="#fff3a8" stop-opacity=".95"/><stop offset=".3" stop-color="#ffe680" stop-opacity=".45"/><stop offset="1" stop-color="#ffe680" stop-opacity="0"/></radialGradient></defs><rect width="${w}" height="${h}" fill="url(#sg)"/><g fill="#fff" opacity="${q.al>5?.55:.15}"><path d="M${w*.1} ${h*.24}h${w*.2}q0 -13 -15 -13 -5 -14 -21 -10 -11 -9 -22 4 -20 0 -20 19Z"/><path d="M${w*.68} ${h*.13}h${w*.2}q-3 -11 -17 -10 -7 -11 -20 -6 -14 -4 -18 8 -14 0 -15 8Z"/></g>${sun}<path d="${a}" stroke="#fff" stroke-width="2.5" fill="none"/><g fill="#5f93a0" opacity=".85"><path d="${sl}"/>${mr}</g><rect y="${Y(-3)}" width="${w}" height="${h}" fill="#3f6f78"/>${b}<path d="${g}" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>${aw}${k==2||k==4?`<circle cx="${sx}" cy="${sy}" r="${h*.055}" fill="none" stroke="#ffdf4d" stroke-width="3" stroke-dasharray="5 5"/>`:''}${dots}`;
  $('hero').classList.toggle('lit',k==3);
- $('say').textContent=['الشمس مش طالعة','الشمس ورا عمارتك','مستخبية ورا العمارة اللي قدامك','الشمس على شباكك'][k];
- $('clk').textContent=ck(S.t);$('time').value=S.t;$('time').setAttribute('aria-valuetext',ck(S.t));
+ $('say').textContent=['الشمس مش طالعة','الشمس ورا عمارتك','مستخبية ورا العمارة اللي قدامك','الشمس على شباكك','البروز اللي فوق مضلل على الشباك'][k];
+ $('clk').textContent=ck(S.t);drawPatch();$('time').value=S.t;$('time').setAttribute('aria-valuetext',ck(S.t));
 };
-const drawDial=()=>{let t='';for(let i=0;i<72;i++)t+=`<path d="M0 -146V${i%9?-139:-132}" transform="rotate(${i*5})" stroke="var(--ink)" stroke-width="${i%9?1:3}" opacity="${i%9?.45:1}"/>`;
+const qib=()=>{const a=C[S.c][1]*R,b=21.4225*R,d=(39.8262-C[S.c][2])*R;return(atan2(sin(d),cos(a)*tan(b)-sin(a)*cos(d))/R+360)%360};
+const drawDial=()=>{let t='';const Q=qib(),dq=round(((Q-S.f)%360+540)%360-180);$('qib').textContent=`القبلة ${round(Q)} درجة: `+(abs(dq)<8?'في نفس اتجاه الشباك':abs(dq)>172?'ضهرك للشباك بالظبط':`وانت باصص من الشباك، لف ${abs(dq)} درجة ${dq>0?'يمين':'شمال'}`);for(let i=0;i<72;i++)t+=`<path d="M0 -146V${i%9?-139:-132}" transform="rotate(${i*5})" stroke="var(--ink)" stroke-width="${i%9?1:3}" opacity="${i%9?.45:1}"/>`;
  const L=[['بحري',0,-108],['شرقي',104,6],['قبلي',0,118],['غربي',-104,6]].map(([s,x,y])=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Lalezar,sans-serif" font-size="24" fill="var(--ink)">${s}</text>`).join('');
- $('dial').innerHTML=`<circle r="156" fill="var(--lit)"/>${t}${L}<g transform="rotate(${S.f})"><path d="M0 0L-46 -84A96 96 0 0 1 46 -84Z" fill="#fff" opacity=".6"/><path d="M0 -92L17 -60H-17Z" fill="var(--red)"/><rect x="-36" y="-34" width="72" height="68" rx="4" fill="#0c6a69"/><rect x="-20" y="-38" width="40" height="9" fill="#fff"/><path d="M0 -30V-62" stroke="var(--red)" stroke-width="7"/></g>`;
+ $('dial').innerHTML=`<circle r="156" fill="var(--lit)"/>${t}${L}<g transform="rotate(${S.f})"><path d="M0 0L-46 -84A96 96 0 0 1 46 -84Z" fill="#fff" opacity=".6"/><path d="M0 -92L17 -60H-17Z" fill="var(--red)"/><rect x="-36" y="-34" width="72" height="68" rx="4" fill="#0c6a69"/><rect x="-20" y="-38" width="40" height="9" fill="#fff"/><path d="M0 -30V-62" stroke="var(--red)" stroke-width="7"/></g><g transform="rotate(${Q})"><circle cy="-139" r="15" fill="#10292b"/><rect x="-7" y="-146" width="14" height="14" fill="#fff"/><rect x="-7" y="-143" width="14" height="3" fill="#d6a400"/></g>`;
  if(document.activeElement!=$('deg'))$('deg').value=S.f};
 
-let Y12=[],res={};
-const calc=()=>{Y12=M.map((_,i)=>month(i));const av=(a,k)=>a.reduce((s,i)=>s+Y12[i][k],0)/a.length,ws=av([10,11,0,1],'s'),ss=av([5,6,7],'s'),
- up=S.b?max(0,atan((S.bh*3+3-hw())/S.bd)/R):0,v=[pct(ws/4),pct(1-av([5,6,7],'heat')/4),(1+cos((S.f-340)*R))/2*(1-min(.6,up/75))],wt=P[S.p][1];
- res={ws,ss,v,n:v.reduce((s,x,i)=>s+x*wt[i],0)}};
+let Y12=[],res={},A={};
+const one=()=>{const y=M.map((_,i)=>month(i)),av=(a,k)=>a.reduce((s,i)=>s+y[i][k],0)/a.length,ws=av([10,11,0,1],'s'),ss=av([5,6,7],'s'),g=geo(),
+ up=S.b?max(0,atan((g.T-hw())/g.d)/R):0;return{y,ws,ss,f:S.f,rm:S.rm,v:[pct(ws/4),pct(1-av([5,6,7],'heat')/4),(1+cos((S.f-340)*R))/2*(1-min(.6,up/75))]}};
+const sc=v=>v.reduce((s,x,i)=>s+x*P[S.p][1][i],0),mean=(l,f)=>l.reduce((s,x)=>s+f(x),0)/l.length;
+const flat=l=>{const v=[0,1,2].map(i=>mean(l,x=>x.v[i])),cr=l.some(a=>l.some(b=>abs(((a.f-b.f)%360+540)%360-180)>=80));if(cr)v[2]=min(1,v[2]+.15);return{l,v,cr,n:sc(v),ws:mean(l,x=>x.ws),ss:mean(l,x=>x.ss),y:M.map((_,i)=>mean(l,x=>x.y[i].s))}};
+const calc=()=>{W[S.w]=getW();const l=W.map(w=>withW(w,one));res=l[S.w];Y12=res.y;res.n=sc(res.v);A=flat(l)};
+const wn=(l,i)=>{const n=RM[l[i].rm],c=l.filter(x=>x.rm==l[i].rm).length;return c>1?n+' '+(l.slice(0,i+1).filter(x=>x.rm==l[i].rm).length):n};
 const drawRes=()=>{const y=Y12[S.m],top=max(8,...Y12.map(x=>x.o))*1.12;
  $('mn').textContent='في '+M[S.m];$('hrs').textContent=y.s<.05?'مفيش شمس':dur(y.s);
  $('per').textContent=y.iv.filter(i=>i[1]-i[0]>.08).map(i=>'من '+ck(i[0])+' لـ '+ck(i[1])).join('، وبعدين ')||'الشباك هياخد ضوء السما بس، من غير شمس مباشرة.';
  $('bars').innerHTML=Y12.map((x,i)=>`<button data-i="${i}" aria-pressed="${i==S.m}" aria-label="${M[i]}: ${dur(x.s)}"><i><b class="o" style="height:${x.o-x.s>.1?x.o/top*100:0}%"></b><b class="s" style="height:${max(.8,x.s/top*100)}%"></b><em style="bottom:${max(x.s,x.o-x.s>.1?x.o:0)/top*100}%">${x.s<.05?0:+x.s.toFixed(1)}</em></i><small>${i+1}</small></button>`).join('');
- const l=Y12.reduce((s,x)=>s+x.o-x.s,0)/12;$('loss').textContent=!S.b?'الأرقام دي والمنظر مفتوح قدامك. الأرقام تحت هي الشهور.':l<.1?'العمارة اللي قدامك مش بتاخد من شمسك تقريباً.':`العمارة اللي قدامك بتاخد منك في المتوسط ${dur(l)} في اليوم. الخط المتقطع هو شمسك من غيرها.`;
- $('num').innerHTML=`<bdi dir="ltr">${res.n.toFixed(1)}<small>/10</small></bdi>`;
- $('rows').innerHTML=[['شمس الشتا',`${dur(res.ws)} في اليوم في المتوسط`],['برودة الصيف','كل ما شمس العصر تقل، الرقم يعلى'],['الهوا','على أساس إن الهوا السائد من الشمال']].map(([a,b],i)=>`<div class="r"><div><b>${a}</b><span>${round(res.v[i]*100)}%</span></div><u><i style="width:${res.v[i]*100}%"></i></u><span class="note">${b}</span></div>`).join('');
+ const l=Y12.reduce((s,x)=>s+x.o-x.s,0)/12;$('loss').textContent=!S.b&&!S.ov?'الأرقام دي والمنظر مفتوح قدامك. الأرقام تحت هي الشهور.':l<.1?'اللي قدامك مش بياخد من شمسك تقريباً.':`${!S.b?'البروز اللي فوق الشباك بياخد':S.ov?'العمارة والبروز بياخدوا':'العمارة اللي قدامك بتاخد'} منك في المتوسط ${dur(l)} في اليوم. الخط المتقطع هو شمسك من غيرها.`;
+ $('num').innerHTML=`<bdi dir="ltr">${A.n.toFixed(1)}<small>/10</small></bdi>`;
+ $('rows').innerHTML=[['شمس الشتا',`${dur(A.ws)} في اليوم في المتوسط`],['برودة الصيف','كل ما شمس العصر تقل، الرقم يعلى'],['الهوا',A.cr?'الهوا السائد من الشمال، وعندك شبابيك في اتجاهات مختلفة':'على أساس إن الهوا السائد من الشمال']].map(([a,b],i)=>`<div class="r"><div><b>${a}</b><span>${round(A.v[i]*100)}%</span></div><u><i style="width:${A.v[i]*100}%"></i></u><span class="note">${b}</span></div>`).join('');
+ $('sch').textContent=W.length>1?'تقييم الشقة':'تقييم الشباك';
+ $('wl').innerHTML=W.length>1?W.map((w,i)=>`<button data-i="${i}" aria-pressed="${i==S.w}"><span>${wn(W,i)}، ${dn(w.f)}</span><b dir="ltr">${sc(A.l[i].v).toFixed(1)}</b></button>`).join(''):'';
  $('pri').innerHTML=P.map((p,i)=>`<button data-i="${i}" aria-pressed="${i==S.p}">${p[0]}</button>`).join('');
- $('s1').textContent=dn(S.f);$('s0').firstChild.data='شمس '+M[S.m];$('s2').textContent=dur(y.s);$('s3').textContent=res.n.toFixed(1)+'/10';
+ $('s1').textContent=dn(S.f);$('s0').firstChild.data='شمس '+M[S.m];$('s2').textContent=dur(y.s);$('s3').textContent=A.n.toFixed(1)+'/10';
  $('dl').textContent=dn(S.f-90);$('dc').textContent='↑ '+dn(S.f);$('dr').textContent=dn(S.f+90)};
-const drawForm=()=>{$('city').value=S.c;for(const k of['fl','bh','bd','bw'])$(k).value=S[k];$('flo').textContent=S.fl?S.fl:'الأرضي';$('bho').textContent=S.bh;$('bdo').textContent=S.bd+' م';$('bwo').textContent=S.bw+' م';$('b0').setAttribute('aria-pressed',!S.b);$('b1').setAttribute('aria-pressed',!!S.b);$('opp').hidden=!S.b};
+const drawForm=()=>{$('city').value=S.c;for(const k of['fl','bh','bd','bw','ov','rm'])$(k).value=S[k];$('ovo').textContent=S.ov?S.ov.toFixed(1)+' م':'مفيش';
+ $('wins').innerHTML=W.map((w,i)=>`<button data-i="${i}" aria-pressed="${i==S.w}">${wn(W,i)}</button>`).join('')+(W.length<8?'<button data-i="-1">+ زوّد شباك</button>':'');$('wdel').hidden=W.length<2;
+ $('mz').hidden=!S.mz;$('est').hidden=!!S.mz;$('meas').textContent=S.mz?'قيس تاني':'قيسها بكاميرا الموبايل';$('mzt').textContent=`متقاسة: حافة السطح أعلى من شباكك بـ ${round(S.el)} درجة، وعرضها ${round(S.a2-S.a1)} درجة من المنظر`;$('flo').textContent=S.fl?S.fl:'الأرضي';$('bho').textContent=S.bh;$('bdo').textContent=S.bd+' م';$('bwo').textContent=S.bw+' م';$('b0').setAttribute('aria-pressed',!S.b);$('b1').setAttribute('aria-pressed',!!S.b);$('opp').hidden=!S.b};
 
 let blob=null,ct=0;
 const card=async()=>{try{await Promise.all([document.fonts.load('80px Lalezar','بحري'),document.fonts.load('40px "Readex Pro"','بحري')])}catch{}
  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),T=(s,X,Y,z,col,al='right',f='Lalezar')=>{x.font=`${z}px ${f},Tahoma,sans-serif`;x.fillStyle=col;x.textAlign=al;x.fillText(s,X,Y)};
  x.direction='rtl';x.fillStyle='#ffcf33';x.fillRect(0,0,1080,1350);
  x.fillStyle='#ffe27a';x.beginPath();x.arc(150,190,330,0,7);x.fill();x.fillStyle='#fff3b0';x.beginPath();x.arc(150,190,210,0,7);x.fill();
- T('شباكي',1000,150,58,'#10292b');T(dn(S.f),1000,320,dn(S.f).length>6?150:190,'#10292b');
+ const mu=W.length>1,ds=[...new Set(W.map(w=>dn(w.f)))],dt=ds.slice(0,3).join(' + ');T(mu?'شقتي':'شباكي',1000,150,58,'#10292b');T(dt,1000,320,max(58,min(190,1080/dt.length)),'#10292b');
  T('الدور '+(S.fl||'الأرضي')+'، '+C[S.c][0],1000,400,40,'#10292b','right','"Readex Pro"');
- x.direction='ltr';T(res.n.toFixed(1),70,270,170,'#d63a22','left');x.direction='rtl';T('من 10',80,335,44,'#10292b','left');
+ x.direction='ltr';T(A.n.toFixed(1),70,270,170,'#d63a22','left');x.direction='rtl';T('من 10',80,335,44,'#10292b','left');
  x.fillStyle='#0c6a69';x.fillRect(0,470,1080,880);
- T('شمس الشتا في اليوم',1000,560,38,'#fff','right','"Readex Pro"');T(dur(res.ws),1000,655,84,'#ffcf33');T('شمس الصيف في اليوم',480,560,38,'#fff','right','"Readex Pro"');T(dur(res.ss),480,655,84,'#ffcf33');
- const top=max(8,...Y12.map(a=>a.s));Y12.forEach((a,i)=>{const X=1000-i*78-62,h=max(4,a.s/top*380);x.fillStyle=i==S.m?'#ffcf33':'#e9f4ee';x.fillRect(X,1190-h,58,h);x.direction='ltr';T(a.s<.05?'0':String(+a.s.toFixed(1)),X+29,1190-h-14,28,'#fff','center','"Readex Pro"');T(String(i+1),X+29,1232,28,'#fff','center','"Readex Pro"');x.direction='rtl'});
- T('شمس شقتك: ساعات الشمس المباشرة في كل شهر، تقديري',1000,1300,30,'#fff','right','"Readex Pro"');
+ T('شمس الشتا في اليوم',1000,560,38,'#fff','right','"Readex Pro"');T(dur(A.ws),1000,655,84,'#ffcf33');T('شمس الصيف في اليوم',480,560,38,'#fff','right','"Readex Pro"');T(dur(A.ss),480,655,84,'#ffcf33');
+ const top=max(8,...A.y);A.y.forEach((q,i)=>{const X=1000-i*78-62,h=max(4,q/top*380);x.fillStyle=i==S.m?'#ffcf33':'#e9f4ee';x.fillRect(X,1190-h,58,h);x.direction='ltr';T(q<.05?'0':String(+q.toFixed(1)),X+29,1190-h-14,28,'#fff','center','"Readex Pro"');T(String(i+1),X+29,1232,28,'#fff','center','"Readex Pro"');x.direction='rtl'});
+ T('شمس شقتك: '+(mu?'متوسط ساعات الشمس للشبابيك':'ساعات الشمس المباشرة')+' في كل شهر، تقديري',1000,1300,30,'#fff','right','"Readex Pro"');
  $('card').src=c.toDataURL('image/png');c.toBlob(b=>blob=b)};
-const keep=()=>{try{localStorage.setItem('shams',JSON.stringify(S))}catch{}};
-const all=()=>{calc();drawSky();drawDial();drawRes();drawForm();keep();clearTimeout(ct);ct=setTimeout(card,250)};
+const keep=()=>{try{localStorage.setItem('shams',JSON.stringify({...full(),F}))}catch{}};
+const all=()=>{calc();drawSky();drawDial();drawForm();drawRes();drawRoom();if(!got)keep();got=0;clearTimeout(ct);ct=setTimeout(()=>{rec();drawApts();card()},250)};
+// الأوضة: س عرضي من -2 لـ 2، وص عمق من 0 لـ 5 متر
+const IT={bed:[1.6,2,'السرير'],desk:[1.2,.6,'المكتب']};let H=[];
+const beam=q=>{const zt=2.3-max(0,S.ov*tan(q.al*R)/cos(q.r*R)-.3),c=1/tan(q.al*R);return zt>.9?{zt,c,s:sin(q.r*R),k:cos(q.r*R)}:null};
+const heat=()=>{H=Array(320).fill(0);for(let i=0;i<144;i++){const q=pos(S.m,(i+.5)/6);if(stat(q)!=3||q.al<1)continue;const b=beam(q);if(b)for(let j=0;j<320;j++){const x=-1.875+j%16*.25,d=.125+(j/16|0)*.25,z=d/(b.c*b.k),x0=x+z*b.c*b.s;if(z>.9&&z<b.zt&&abs(x0)<.8)H[j]+=1/6}}};
+const onIt=k=>{const[x,d]=F[k],[w,h]=IT[k];let m=0;H.forEach((v,j)=>{const a=-1.875+j%16*.25,b=.125+(j/16|0)*.25;if(a>=x&&a<=x+w&&b>=d&&b<=d+h)m=max(m,v)});return m};
+const itT=()=>{for(const k in IT){const v=onIt(k);$(k).textContent=`${IT[k][2]}: `+(v<.1?'مفيش شمس مباشرة عليه في '+M[S.m]:`أكتر حتة فيه بتاخد ${dur(v)} شمس في ${M[S.m]}`)}};
+const drawPatch=()=>{const e=$('pat');if(!e)return;const q=pos(S.m,S.t-off(S.m)),b=stat(q)==3&&q.al>1?beam(q):null;e.setAttribute('points',b?[[-.8,.9],[.8,.9],[.8,b.zt],[-.8,b.zt]].map(([x,z])=>(x-z*b.c*b.s)*60+','+z*b.c*b.k*60).join(' '):'')};
+const drawRoom=()=>{heat();const mx=max(3,...H);let dp=0;H.forEach((v,j)=>{if(v>=.3)dp=max(dp,((j/16|0)+1)*.25)});
+ $('deep').textContent=dp?`في ${M[S.m]} الشمس بتدخل لحد ${dp>=5?'آخر الأوضة':dp+' متر جوه'}`:`في ${M[S.m]} الشمس مش بتوصل لأرض الأوضة`;
+ $('plan').innerHTML=`<defs><clipPath id="rc"><rect x="-120" width="240" height="300"/></clipPath><pattern id="hp" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="var(--red)" stroke-width="4"/></pattern></defs><rect x="-132" y="-12" width="264" height="324" fill="var(--teal)"/><rect x="-120" width="240" height="300" fill="light-dark(#e6ddcb,#28484a)"/>${H.map((v,j)=>v>.05?`<rect x="${-120+j%16*15}" y="${(j/16|0)*15}" width="15.4" height="15.4" fill="#ffc400" opacity="${(.15+.85*v/mx).toFixed(2)}"/>`:'').join('')}<rect x="-48" y="-12" width="96" height="12" fill="#bfe6f3"/><path d="M-48 -6H48" stroke="#fff" stroke-width="2"/><text y="-22" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">الشباك (${dn(S.f)})</text>
+ <g class="it" data-k="bed" tabindex="0" role="button" aria-label="السرير، حرّكه بالأسهم"><rect width="96" height="120" rx="6" fill="#fff" stroke="#10292b" stroke-width="2"/><rect x="8" y="90" width="36" height="22" rx="5" fill="#9fc9c5"/><rect x="52" y="90" width="36" height="22" rx="5" fill="#9fc9c5"/><rect y="0" width="96" height="74" rx="6" fill="#0c6a69" opacity=".85"/><text x="48" y="44" text-anchor="middle" font-size="15" fill="#fff">السرير</text></g>
+ <g class="it" data-k="desk" tabindex="0" role="button" aria-label="المكتب، حرّكه بالأسهم"><rect width="72" height="36" rx="4" fill="#8a4f38" stroke="#10292b" stroke-width="2"/><text x="36" y="23" text-anchor="middle" font-size="14" fill="#fff">المكتب</text></g>
+ <polygon id="pat" clip-path="url(#rc)" fill="url(#hp)" stroke="var(--red)" stroke-width="2" pointer-events="none"/>
+ <g transform="translate(96 276)" pointer-events="none"><g transform="rotate(${qib()-S.f})"><path d="M0 -17L8 9L0 4L-8 9Z" fill="#10292b" stroke="#fff"/></g></g><text x="96" y="326" text-anchor="middle" font-size="14" fill="var(--ink)">القبلة</text>`;place();drawPatch();itT()};
+const place=()=>$('plan').querySelectorAll('.it').forEach(g=>{const p=F[g.dataset.k];g.setAttribute('transform',`translate(${p[0]*60} ${p[1]*60})`)});
+const mv=(k,x,d)=>{const[w,h]=IT[k];F[k]=[max(-2,min(2-w,x)),max(0,min(5-h,d))];place();itT()};
+const rec=()=>{const hs=o=>{const k=S.ov;S.ov=o;const v=[5,6,7].reduce((s,m)=>s+month(m).heat,0)/3,w=[11,0].reduce((s,m)=>s+month(m).s,0)/2;S.ov=k;return[v,w]};
+ const[h0,w0]=hs(0);let t='';if(h0<.6)t='شمس الصيف على الشباك ده ضعيفة، مش محتاج تندة.';else{let o=.3,z;for(;o<=2.01;o+=.1){z=hs(o);if(z[0]<h0*.35)break}
+ t=o>2.01?'التندة لوحدها مش هتكفي هنا، لأن الشمس بتيجي واطية. الشيش أو ستارة خارجية أحسن.':`تندة ${o.toFixed(1)} متر بتشيل أغلب حر شمس الصيف${w0>.3?`، وبتسيبلك ${dur(z[1])} من شمس الشتا`:''}.`}
+ $('rec').textContent=t};
+
+// الشقق المحفوظة
+let AP=[],gone=null;try{const l=JSON.parse(localStorage.getItem('shams-apts')||'[]');if(Array.isArray(l))AP=l.filter(a=>a&&Array.isArray(a.W)&&a.W.length).slice(0,30).map(a=>({n:String(a.n||'شقة').slice(0,40),c:lim('c',+a.c||0),fl:lim('fl',+a.fl||0),W:a.W.slice(0,8).map(cleanW)}))}catch{}
+const keepA=()=>{try{localStorage.setItem('shams-apts',JSON.stringify(AP));return 1}catch{return 0}};
+const evalA=a=>{const c=S.c,fl=S.fl;S.c=a.c;S.fl=a.fl;try{return flat(a.W.map(w=>withW(w,one)))}finally{S.c=c;S.fl=fl}};
+const drawApts=()=>{const r=AP.map((a,i)=>({a,i,e:evalA(a)})).sort((x,y)=>y.e.n-x.e.n);
+ $('apl').innerHTML=r.length?r.map(({a,i,e},j)=>`<article class="a ${j==0&&r.length>1?'top':''}"><span class="big" dir="ltr">${e.n.toFixed(1)}</span><h3>${esc(a.n)}</h3><p>${[...new Set(a.W.map(w=>dn(w.f)))].join('، ')}. الدور ${a.fl||'الأرضي'}، ${C[a.c][0]}</p><p style="grid-column:1/-1">شمس الشتا ${dur(e.ws)}، والصيف ${dur(e.ss)}${j==0&&r.length>1?'. <b>الأعلى تقييم</b>':''}</p><div class="x"><button class="ln" data-o="${i}">افتحها</button><button class="ln" data-d="${i}">امسحها</button></div></article>`).join(''):'<p>لسه مفيش شقق محفوظة. احفظ شقتك الحالية وابدأ المقارنة من عندها.</p>'};
+$('apf').onsubmit=e=>{e.preventDefault();full();const n=$('apn').value.trim()||'شقة '+(AP.length+1),x=AP.findIndex(a=>a.n==n),o={n,c:S.c,fl:S.fl,W:JSON.parse(JSON.stringify(W))};if(x<0&&AP.length>=30){$('apm').textContent='وصلت لـ 30 شقة. امسح واحدة الأول.';return}x<0?AP.push(o):AP[x]=o;$('apn').value='';$('apm').textContent=keepA()?(x<0?'اتحفظت.':'اتحدّثت الشقة اللي بنفس الاسم.'):'المتصفح مانع الحفظ، فالشقة هتضيع لما تقفل الصفحة.';drawApts();hit('save-apartment');if(AP.length>1)hit('compare-apartments')};
+$('apl').onclick=e=>{const o=e.target.dataset.o,d=e.target.dataset.d;if(o){const a=AP[o];ok({c:a.c,fl:a.fl,w:0,W:a.W});all();$('apm').textContent=`فتحنا "${a.n}".`;$('set').scrollIntoView({behavior:'smooth'})}
+ if(d){gone=[+d,AP.splice(d,1)[0]];keepA();drawApts();$('apm').innerHTML='اتمسحت. <button class="ln" id="und">رجّعها</button>';$('und').onclick=()=>{AP.splice(gone[0],0,gone[1]);keepA();drawApts();$('apm').textContent='رجعت.'}}};
+
 let rq=0;const soon=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;all()})};
 
 let run=0;const PI=['M4 2l14 8-14 8z','M4 2h4v16H4zM12 2h4v16h-4z'],stop=()=>{cancelAnimationFrame(run);run=0;$('pi').setAttribute('d',PI[0]);$('play').setAttribute('aria-label','شغّل اليوم كله')};
@@ -218,7 +330,14 @@ $('play').onclick=()=>run?stop():go(5,19.9,9000);
 $('time').oninput=e=>{stop();S.t=+e.target.value;drawSky()};
 $('city').innerHTML=C.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
 $('city').onchange=e=>{S.c=+e.target.value;all()};
-for(const k of['fl','bh','bd','bw'])$(k).oninput=e=>{S[k]=+e.target.value;soon()};
+for(const k of['fl','bh','bd','bw','ov'])$(k).oninput=e=>{S[k]=+e.target.value;soon()};
+$('rm').innerHTML=RM.map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('rm').onchange=e=>{S.rm=+e.target.value;all()};
+const goW=i=>{off2();W[S.w]=getW();if(i<0){W.push({...W0,rm:min(W.length,5)});i=W.length-1}S.w=i;Object.assign(S,W[i]);all()};
+$('wins').onclick=e=>{const b=e.target.closest('button');if(b)goW(+b.dataset.i)};$('wl').onclick=e=>{const b=e.target.closest('button');if(b)goW(+b.dataset.i)};
+$('wdel').onclick=()=>{if(W.length<2)return;off2();W.splice(S.w,1);S.w=max(0,S.w-1);Object.assign(S,W[S.w]);all()};
+let it=null;$('plan').onpointerdown=e=>{const g=e.target.closest('.it');if(!g)return;const b=$('plan').getBoundingClientRect(),z=300/b.width/60,k=g.dataset.k;it={k,z,x:e.clientX*z-F[k][0],y:e.clientY*z-F[k][1]};try{$('plan').setPointerCapture(e.pointerId)}catch{}};
+$('plan').onpointermove=e=>it&&mv(it.k,e.clientX*it.z-it.x,e.clientY*it.z-it.y);$('plan').onpointerup=$('plan').onpointercancel=()=>{if(it)keep();it=null};
+$('plan').onkeydown=e=>{const g=e.target.closest('.it'),d={ArrowLeft:[-.25,0],ArrowRight:[.25,0],ArrowUp:[0,-.25],ArrowDown:[0,.25]}[e.key];if(g&&d){e.preventDefault();const k=g.dataset.k;mv(k,F[k][0]+d[0],F[k][1]+d[1]);keep()}};
 $('b0').onclick=()=>{S.b=0;all()};$('b1').onclick=()=>{S.b=1;all()};
 const setF=v=>{S.f=((round(v)%360)+360)%360;soon()};
 $('m').onclick=()=>{off2();$('deg').blur();setF(S.f-5)};$('p').onclick=()=>{off2();$('deg').blur();setF(S.f+5)};
@@ -237,17 +356,40 @@ const off2=t=>{if(!cmp)return;cmp=0;clearTimeout(wait);EV.forEach(n=>removeEvent
 $('auto').onclick=async()=>{if(cmp)return off2(seen?'اتثبّت: واجهتك '+dn(S.f)+'، '+S.f+' درجة':'');
  const no='البوصلة مش متاحة هنا. افتح الموقع من متصفح الموبايل نفسه، أو لف السهم بإيدك.',D0=window.DeviceOrientationEvent;if(!D0)return say(no);
  try{if(D0.requestPermission&&await D0.requestPermission()!='granted')return say('محتاجين إذن الحركة والاتجاه. اقفل الصفحة وافتحها تاني ووافق.')}catch{return say(no)}
- cmp=1;seen=abso=0;$('deg').blur();EV.forEach(n=>addEventListener(n,turn));$('auto').textContent='ثبّت الاتجاه';$('auto').setAttribute('aria-pressed',true);say('بنقرا البوصلة...');wait=setTimeout(()=>{if(!seen)off2(no)},2500)};
+ cmp=1;seen=abso=0;$('deg').blur();EV.forEach(n=>addEventListener(n,turn));$('auto').textContent='ثبّت الاتجاه';$('auto').setAttribute('aria-pressed',true);say('بنقرا البوصلة...');hit('compass');wait=setTimeout(()=>{if(!seen)off2(no)},2500)};
+// قياس العمارة: اتجاه ضهر الموبايل من الحساس، نسبةً لأول نقطة، فالحديد مابيأثرش
+const ST=[['بص قدامك على طول','وجّه الدايرة لبره الشباك، عمودي على الحيطة بالظبط'],['حافة السطح','ارفع الموبايل لحد ما الخط الأصفر ييجي على أعلى حافة للعمارة'],['الحافة الشمال','لف لحد ما الخط ييجي على آخر العمارة من شمالك'],['الحافة اليمين','لف لحد ما الخط ييجي على آخر العمارة من يمينك']];
+let ms=-1,cam=null,cur=null,Z=[],mw=0,rel=0;
+const eye=e=>{if(e.alpha==null||e.beta==null)return;if(e.type==EV[1])rel=1;else if(rel)return;const a=e.alpha*R,b=e.beta*R,g=e.gamma*R,x=-(cos(a)*sin(g)+sin(a)*sin(b)*cos(g)),y=-(sin(a)*sin(g)-cos(a)*sin(b)*cos(g)),z=-cos(b)*cos(g);
+ cur=cur?cur.map((v,i)=>v+([x,y,z][i]-v)*.3):[x,y,z];const el=asin(pct((cur[2]/Math.hypot(...cur)+1)/2)*2-1)/R,yw=atan2(cur[0],cur[1])/R,rr=Z[0]?((yw-Z[0].yw)%360+540)%360-180:0;eye.v={el,yw,r:rr};$('cok').disabled=false;$('cv').textContent=ms<2?round(el)+'°':round(rr)+'°'};
+const step=()=>{$('ch').textContent=ST[ms][0];$('cp').textContent=ST[ms][1];$('cok').textContent=ms<3?`سجّل (${ms+1} من 4)`:'سجّل وخلّص';document.querySelectorAll('.ch').forEach(x=>x.style.display=ms<2?'':'none');document.querySelectorAll('.cv').forEach(x=>x.style.display=ms==1?'none':'')};
+const endM=t=>{ms=-1;clearTimeout(mw);EV.forEach(n=>removeEventListener(n,eye));cam?.getTracks().forEach(x=>x.stop());cam=null;$('vid').srcObject=null;$('cam').hidden=true;document.body.style.overflow='';$('meas').focus({preventScroll:true});if(t)$('mm').textContent=t};
+$('meas').insertAdjacentHTML('afterend','<p id="mm" class="note" aria-live="polite">محتاج إذن الكاميرا والحركة. الصورة بتفضل على موبايلك ومابتتسجلش.</p>');
+$('meas').onclick=async()=>{off2();const D0=window.DeviceOrientationEvent,no='القياس محتاج موبايل، ومن المتصفح نفسه. قدّرها بالأرقام اللي تحت.';if(!D0)return $('mm').textContent=no;
+ try{if(D0.requestPermission&&await D0.requestPermission()!='granted')return $('mm').textContent='محتاجين إذن الحركة والاتجاه عشان نقيس.'}catch{return $('mm').textContent=no}
+ ms=0;Z=[];cur=null;rel=0;$('cv').textContent='';$('cok').disabled=true;$('cam').hidden=false;document.body.style.overflow='hidden';step();$('cok').focus();EV.forEach(n=>addEventListener(n,eye));mw=setTimeout(()=>{if(!cur)endM(no)},4000);
+ try{const c=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});if(ms<0)return c.getTracks().forEach(x=>x.stop());cam=c;$('vid').srcObject=c;$('vid').play().catch(()=>{})}catch{if(ms>=0)$('cp').textContent+='. الكاميرا مش متاحة، فوجّه ضهر الموبايل بعينك'}};
+$('cok').onclick=()=>{if(!eye.v||!cur)return;Z[ms]={...eye.v};if(ms==0)Z[0].r=0;if(++ms<4)return step();
+ const[,t,a,b]=Z;let l=min(a.r,b.r),h=max(a.r,b.r);if(h-l<3||l>80||h<-80)return endM('الحافتين طلعوا قريبين من بعض أوي أو ورا الشباك. جرّب تقيس تاني.');
+ S.mz=1;S.b=1;S.el=lim('el',atan(tan(max(-60,min(85,t.el))*R)/max(.2,cos(t.r*R)))/R);S.a1=lim('a1',l);S.a2=lim('a2',h);endM('اتقاست. شوف العمارة في المنظر فوق، ولو شكلها غلط قيس تاني.');all();hit('measure-building')};
+$('cx').onclick=()=>endM();$('cam').onkeydown=e=>{if(e.key=='Escape')endM()};$('mzx').onclick=()=>{S.mz=0;all()};
 let drag=0;const aim=e=>{const b=$('dial').getBoundingClientRect(),v=atan2(e.clientX-b.x-b.width/2,-(e.clientY-b.y-b.height/2))/R,n=round(v/45)*45;$('deg').blur();setF(abs(v-n)<4?n:v)};
 $('dial').onpointerdown=e=>{off2();drag=1;try{$('dial').setPointerCapture(e.pointerId)}catch{}aim(e)};$('dial').onpointermove=e=>drag&&aim(e);$('dial').onpointerup=$('dial').onpointercancel=()=>drag=0;
 const pick=(id,k)=>$(id).onclick=e=>{const b=e.target.closest('button');if(b){S[k]=+b.dataset.i;all();$(id).children[S[k]].focus({preventScroll:true})}};pick('bars','m');pick('pri','p');
-$('copy').onclick=async()=>{const s=`الشباك ${dn(S.f)}، تقييمه ${res.n.toFixed(1)} من 10.\nشمس الشتا: ${dur(res.ws)} في اليوم.\nشمس الصيف: ${dur(res.ss)} في اليوم.\nالدور ${S.fl||'الأرضي'}، ${C[S.c][0]}. حساب تقديري من "شمس شقتك".`;try{await navigator.clipboard.writeText(s);$('msg').textContent='اتنسخت. الصقها في واتساب.'}catch{$('msg').textContent=s}};
-if(!window.claude?.use){$('save').hidden=false;$('save').textContent='شارك الكارت';$('save').onclick=async()=>{if(!blob)return;const f=new File([blob],'shams.png',{type:'image/png'});
- if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],text:'شمس شقتي: '+location.origin+location.pathname})}catch(e){if(e.name!='AbortError')$('msg').textContent='المشاركة مانفعتش. جرّب ضغطة طويلة على الكارت.'}return}
+$('link').onclick=async()=>{const u=LINK+'#'+enc();hit('share');try{await navigator.clipboard.writeText(u);$('msg').textContent='اللينك اتنسخ. اللي هيفتحه هيشوف نفس حساباتك.'}catch{$('msg').textContent=u}};
+$('copy').onclick=async()=>{const s=`${W.length>1?'الشقة':'الشباك'} ${[...new Set(W.map(w=>dn(w.f)))].join(' + ')}، والتقييم ${A.n.toFixed(1)} من 10.\nشمس الشتا: ${dur(A.ws)} في اليوم.\nشمس الصيف: ${dur(A.ss)} في اليوم.\nالدور ${S.fl||'الأرضي'}، ${C[S.c][0]}. حساب تقديري:\n${LINK}#${enc()}`;hit('share');try{await navigator.clipboard.writeText(s);$('msg').textContent='اتنسخت. الصقها في واتساب.'}catch{$('msg').textContent=s}};
+if(!window.claude?.use){$('save').hidden=false;$('save').textContent='شارك الكارت';$('save').onclick=async()=>{if(!blob)return;hit('share');const f=new File([blob],'shams.png',{type:'image/png'});
+ if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],text:'شمس شقتي: '+LINK+'#'+enc()})}catch(e){if(e.name!='AbortError')$('msg').textContent='المشاركة مانفعتش. جرّب ضغطة طويلة على الكارت.'}return}
  const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='shams.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}}
 window.claude?.use?.('downloads').then(d=>{if(!d)return;$('save').hidden=false;$('save').onclick=async()=>{try{await d.save({filename:'شمس شقتي.png',data:blob});$('msg').textContent=''}catch{$('msg').textContent='الصورة ماتحفظتش. جرّب ضغطة طويلة على الكارت.'}}}).catch(()=>{});
+addEventListener('change',()=>hit('edited'));
+// تثبيت على الشاشة الرئيسية والشغل من غير نت
+if(!window.claude?.use&&location.protocol=='https:'||location.hostname=='localhost'){navigator.serviceWorker?.register('sw.js').catch(()=>{});
+ const alone=matchMedia('(display-mode:standalone)').matches||navigator.standalone;let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('ins').hidden=false;$('insb').hidden=false});
+ $('insb').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('ins').hidden=true};
+ if(!alone&&/iPhone|iPad/.test(navigator.userAgent)){$('ins').hidden=false;$('insb').hidden=true;$('inst').textContent='عشان تفتحها زي التطبيق: من زرار المشاركة اختار "إضافة إلى الشاشة الرئيسية".'}}
 const start=d=>{const back=d&&Number.isFinite(d.f);if(back)ok(d);if(S.t<7||S.t>17)S.t=12;all();const sz=new ResizeObserver(drawSky);sz.observe($('sky'));if(!back&&!matchMedia('(prefers-reduced-motion:reduce)').matches)go(6,S.t,2200)};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>full());hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
 </body>
